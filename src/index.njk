@@ -8,9 +8,9 @@ permalink: /
   <h1 class="title-bar">Welcome to my personal webpage</h1>
   <nav class="gate" aria-label="Main">
     <ul>
-      {%- for item in nav %}{% if item.key != "home" %}
+      {%- for item in nav %}
       <li><a href="{{ item.url }}">{{ item.label }}</a><span class="blurb">{{ item.blurb }}</span></li>
-      {%- endif %}{% endfor %}
+      {%- endfor %}
     </ul>
   </nav>
 </div>

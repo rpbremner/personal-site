@@ -36,6 +36,8 @@ link: https://tilebury.robbremner.com/   # optional button
 linkLabel: Play Tilebury                 # the button's text
 ```
 
+For something that has its own website, such as a game, add `permalink: false`. It then gets no page here: its row on the Miscellaneous page links straight to `link`, with a button labeled `linkLabel`.
+
 **About**: edit `src/about.md`.
 
 ## Settings

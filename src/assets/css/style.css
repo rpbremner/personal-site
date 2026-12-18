@@ -193,20 +193,23 @@ a:visited {
   }
 }
 
-/* Buttons: the menu on inner pages, way back and onward, and actions such as Play */
+/* Buttons: the menu on inner pages, way back and onward, and actions such as Play.
+   The menu is two by two on phones and one row from 40rem. */
+.site-nav {
+  justify-self: stretch;
+}
+
 .site-nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.375rem;
 }
 
 .site-nav li {
   display: flex;
-  flex: 1 1 auto;
 }
 
 .site-nav a,
@@ -255,12 +258,14 @@ a:visited {
 }
 
 @media (min-width: 40rem) {
-  .site-nav li {
-    flex: 0 1 auto;
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .site-nav a {
-    min-width: 6rem;
+    min-width: 7rem;
   }
 }
 
@@ -425,11 +430,23 @@ a:visited {
   inset: 0;
 }
 
+/* A Play button in a row sits above the row-wide link */
+.thing .actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.75rem;
+}
+
 @media (min-width: 36rem) {
   .thing {
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 13rem minmax(0, 1fr);
     align-items: start;
     gap: 1rem;
+  }
+
+  .thing .action {
+    flex: 0 1 auto;
+    padding-inline: 1.25rem;
   }
 }
 

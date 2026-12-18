@@ -6,20 +6,22 @@ eleventyExcludeFromCollections: true
 ---
 <div class="box">
   <h1 class="title-bar">Miscellaneous</h1>
-  <div class="cell intro">
-    <p>Example description of this section: games, music and other things I’ve made, newest first.</p>
-  </div>
   <ul class="rows">
     {%- for thing in collections.misc %}
+    {#- Things with a page here link to it; things with their own site (permalink: false) link straight there. #}
+    {%- set href = thing.url or thing.data.link %}
     <li class="cell row thing">
       {%- if thing.data.image %}
-      <img class="thumb" src="{{ thing.data.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+      <img class="thumb" src="{{ thing.data.image }}" alt="" width="640" height="360"{% if loop.index > 3 %} loading="lazy"{% endif %} decoding="async">
       {%- endif %}
       <div class="thing-text">
-        <h2><a href="{{ thing.url }}">{{ thing.data.title }}</a></h2>
+        <h2><a href="{{ href }}">{{ thing.data.title }}</a></h2>
         <p class="meta">{{ thing.data.kind }} · <span class="nowrap">{{ thing.date | monthYear }}</span></p>
         {%- if thing.data.summary %}
         <p class="summary">{{ thing.data.summary }}</p>
+        {%- endif %}
+        {%- if not thing.url and thing.data.link %}
+        <p class="actions"><a class="action" href="{{ thing.data.link }}">{{ thing.data.linkLabel or "Open it" }}</a></p>
         {%- endif %}
       </div>
     </li>

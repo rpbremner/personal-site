@@ -22,7 +22,7 @@
 <div class="shell">
   <header class="banner">
     <a class="site-name" href="/">{{ site.title }}</a>
-    {#- On the home page, the four section links are the menu. #}
+    {#- The site name links home, so the menu has no Home button. On the home page, the four section links are the menu. #}
     {%- if section != "home" %}
     <nav class="site-nav" aria-label="Main">
       <ul>
