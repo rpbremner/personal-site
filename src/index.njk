@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+section: home
+title: Home
+permalink: /
+---
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-grid">
+    <h1 id="intro-title">Writing, research and other things</h1>
+    <p>Example introduction. In a sentence or two, it says who I am and what you’ll find here. This text is a placeholder, about the length of the real thing.</p>
+  </div>
+</section>
+
+<div class="front-desks">
+  <div class="desk desk-words">
+    <section class="front-section" aria-labelledby="writing-title">
+      <div class="section-head"><h2 id="writing-title">Writing</h2></div>
+      <ul class="article-list">
+        {%- for post in collections.writing | head(3) %}
+        <li class="article-item{% if loop.first %} article-item-lead{% endif %}">
+          <article class="article-summary">
+            <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+            <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · <span class="read-time">{{ post.content | readingTime }}</span></p>
+            {%- if post.data.summary %}
+            <p class="summary">{{ post.data.summary }}</p>
+            {%- endif %}
+          </article>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="more"><a href="/writing/"><span class="more-label">All writing</span></a></p>
+    </section>
+
+    <section class="front-section" aria-labelledby="research-title">
+      <div class="section-head"><h2 id="research-title">Research</h2></div>
+      <ul class="article-list">
+        {%- for item in collections.research | head(2) %}
+        <li class="article-item">
+          <article class="article-summary">
+            <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+            <p class="meta">{{ item.data.authors }} · {{ item.data.venue }} · <span class="nowrap">{{ item.date | monthYear }}</span></p>
+            {%- if item.data.summary %}
+            <p class="summary">{{ item.data.summary }}</p>
+            {%- endif %}
+          </article>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="more"><a href="/research/"><span class="more-label">All research</span></a></p>
+    </section>
+  </div>
+
+  <section class="desk desk-things" aria-labelledby="misc-title">
+    <div class="section-head"><h2 id="misc-title">Miscellaneous</h2></div>
+    <ul class="thing-list">
+      {%- for thing in collections.misc | head(3) %}
+      <li>
+        <article class="thing">
+          {%- if thing.data.image %}
+          <div class="thing-media">
+            <img src="{{ thing.data.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          {%- endif %}
+          <div class="thing-details">
+            <h3><a href="{{ thing.url }}">{{ thing.data.title }}</a></h3>
+            {%- if thing.data.summary %}
+            <p class="summary">{{ thing.data.summary }}</p>
+            {%- endif %}
+            <p class="meta">{{ thing.data.kind }} · <span class="nowrap">{{ thing.date | monthYear }}</span></p>
+          </div>
+        </article>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="/misc/"><span class="more-label">All of Miscellaneous</span></a></p>
+  </section>
+</div>

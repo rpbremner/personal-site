@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#d7e6dc"/>
+  <g stroke="#8db39c" stroke-width="2" fill="#b4d3bf">
+    <polygon points="320,70 410,115 320,160 230,115"/>
+    <polygon points="410,115 500,160 410,205 320,160"/>
+    <polygon points="230,115 320,160 230,205 140,160"/>
+    <polygon points="320,160 410,205 320,250 230,205"/>
+    <polygon points="500,160 590,205 500,250 410,205"/>
+    <polygon points="140,160 230,205 140,250 50,205"/>
+    <polygon points="410,205 500,250 410,295 320,250"/>
+    <polygon points="230,205 320,250 230,295 140,250"/>
+  </g>
+  <g fill="#e4b77a" stroke="#b98a4f" stroke-width="2">
+    <polygon points="320,95 360,115 320,135 280,115"/>
+    <polygon points="410,175 440,190 410,205 380,190"/>
+    <polygon points="230,175 260,190 230,205 200,190"/>
+  </g>
+  <text x="16" y="342" font-family="system-ui, sans-serif" font-size="14" fill="#41594a">Example screenshot</text>
+</svg>

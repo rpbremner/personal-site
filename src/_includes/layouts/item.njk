@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/misc/">Miscellaneous</a></li>
+  </ol>
+</nav>
+
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+    {%- if summary %}
+    <p class="dek">{{ summary }}</p>
+    {%- endif %}
+    <p class="meta">{{ kind }} · <time datetime="{{ page.date | isoDate }}">{{ page.date | monthYear }}</time></p>
+  </header>
+
+  {%- if image %}
+  <figure class="post-figure">
+    <img src="{{ image }}" alt="{{ imageAlt }}" width="640" height="360">
+  </figure>
+  {%- endif %}
+
+  <div class="post-body">
+{{ content | safe }}
+  </div>
+
+  {%- if link %}
+  <ul class="actions">
+    <li><a class="action" href="{{ link }}">{{ linkLabel or "Open it" }}</a></li>
+  </ul>
+  {%- endif %}
+
+  {%- set older = collections.misc | olderItem(page.url) %}
+  {%- set newer = collections.misc | newerItem(page.url) %}
+  <footer class="post-footer">
+    <nav aria-label="More in Miscellaneous">
+      <ul>
+        {%- if older %}
+        <li><a href="{{ older.url }}" rel="prev">Previous: {{ older.data.title }}</a></li>
+        {%- endif %}
+        {%- if newer %}
+        <li><a href="{{ newer.url }}" rel="next">Next: {{ newer.data.title }}</a></li>
+        {%- endif %}
+        <li><a href="/misc/">All of Miscellaneous</a></li>
+      </ul>
+    </nav>
+  </footer>
+</article>

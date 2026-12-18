@@ -1,0 +1,7 @@
+[
+  { "label": "Home", "url": "/", "key": "home" },
+  { "label": "Writing", "url": "/writing/", "key": "writing" },
+  { "label": "Research", "url": "/research/", "key": "research" },
+  { "label": "Miscellaneous", "url": "/misc/", "key": "misc" },
+  { "label": "About", "url": "/about/", "key": "about" }
+]

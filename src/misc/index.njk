@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: Miscellaneous
+permalink: /misc/
+eleventyExcludeFromCollections: true
+---
+<header class="page-header">
+  <h1>Miscellaneous</h1>
+  <p>Example description of this section: games, music and other things I’ve made, newest first.</p>
+</header>
+
+<ul class="thing-list thing-grid">
+  {%- for thing in collections.misc %}
+  <li>
+    <article class="thing">
+      {%- if thing.data.image %}
+      <div class="thing-media">
+        <img src="{{ thing.data.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+      </div>
+      {%- endif %}
+      <div class="thing-details">
+        <h2><a href="{{ thing.url }}">{{ thing.data.title }}</a></h2>
+        {%- if thing.data.summary %}
+        <p class="summary">{{ thing.data.summary }}</p>
+        {%- endif %}
+        <p class="meta">{{ thing.data.kind }} · <span class="nowrap">{{ thing.date | monthYear }}</span></p>
+      </div>
+    </article>
+  </li>
+  {%- endfor %}
+</ul>

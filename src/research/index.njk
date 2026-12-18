@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Research
+permalink: /research/
+eleventyExcludeFromCollections: true
+---
+<header class="page-header">
+  <h1>Research</h1>
+  <p>Example description of this section: academic papers and working papers, newest first.</p>
+</header>
+
+<ul class="article-list index-list">
+  {%- for item in collections.research %}
+  <li class="article-item">
+    <article class="article-summary">
+      <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+      <p class="meta">{{ item.data.authors }} · {{ item.data.venue }} · <span class="nowrap">{{ item.date | monthYear }}</span></p>
+      {%- if item.data.summary %}
+      <p class="summary">{{ item.data.summary }}</p>
+      {%- endif %}
+    </article>
+  </li>
+  {%- endfor %}
+</ul>

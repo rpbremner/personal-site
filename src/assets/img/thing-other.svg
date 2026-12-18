@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#ece3d6"/>
+  <g stroke="#c4b199" stroke-width="2">
+    <rect x="200" y="60" width="56" height="56" rx="6" fill="#e3c9a5"/>
+    <rect x="264" y="60" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="328" y="60" width="56" height="56" rx="6" fill="#d9b48a"/>
+    <rect x="392" y="60" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="200" y="124" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="264" y="124" width="56" height="56" rx="6" fill="#d9b48a"/>
+    <rect x="328" y="124" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="392" y="124" width="56" height="56" rx="6" fill="#e3c9a5"/>
+    <rect x="200" y="188" width="56" height="56" rx="6" fill="#d9b48a"/>
+    <rect x="264" y="188" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="328" y="188" width="56" height="56" rx="6" fill="#e3c9a5"/>
+    <rect x="392" y="188" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="200" y="252" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="264" y="252" width="56" height="56" rx="6" fill="#e3c9a5"/>
+    <rect x="328" y="252" width="56" height="56" rx="6" fill="#f3ece2"/>
+    <rect x="392" y="252" width="56" height="56" rx="6" fill="#d9b48a"/>
+  </g>
+  <text x="16" y="342" font-family="system-ui, sans-serif" font-size="14" fill="#5d4a33">Example screenshot</text>
+</svg>

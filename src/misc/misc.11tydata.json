@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/item.njk",
+  "section": "misc",
+  "permalink": "/misc/{{ page.fileSlug }}/"
+}

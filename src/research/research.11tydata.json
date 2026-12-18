@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/research.njk",
+  "section": "research",
+  "permalink": "/research/{{ page.fileSlug }}/"
+}
