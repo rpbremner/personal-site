@@ -41,8 +41,8 @@ linkLabel: Play Tilebury                 # the button's text
 ## Settings
 
 - Site name and description: `src/_data/site.json`.
-- Menu: `src/_data/nav.json`.
-- Design: `src/assets/css/style.css`. Fonts are self-hosted (`src/assets/fonts/`, SIL Open Font License); `tools/fetch_fonts.py` re-downloads them.
+- Menu, and the short descriptions under the links on the home page: `src/_data/nav.json`.
+- Design: `src/assets/css/style.css`, a late-1990s download-site look of silver tables on a steel-blue page. Fonts are self-hosted (`src/assets/fonts/`, SIL Open Font License); `tools/fetch_fonts.py` re-downloads them.
 - While the site holds placeholder text, `src/_includes/layouts/base.njk` asks search engines not to list it (`noindex`). Remove that line when real content is up.
 
 ## Working on it locally
@@ -60,4 +60,4 @@ Change the version in `package.json`, then run the **Update lock file** workflow
 
 ## Credits
 
-Body text is set in Newsreader and interface text in IBM Plex Sans, both under the SIL Open Font License.
+The site name is set in Michroma and everything else in Arimo, both under the SIL Open Font License.

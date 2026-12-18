@@ -3,8 +3,9 @@
 Run from the repo root: python tools/fetch_fonts.py
 Writes src/assets/fonts/*.woff2, src/assets/fonts/LICENSE-*.txt (SIL Open Font License)
 and src/assets/css/fonts.css. Only the Latin and Latin Extended subsets are kept.
-When several weights share one variable font file, they become a single rule with a
-weight range, so browsers download that file once.
+It asks for one static file per weight (the user agent below is a browser without
+variable-font support): in WebKit, Arimo's variable font drew bold text with regular
+letter shapes at bold widths (tested December 18, 2026).
 """
 import re
 import urllib.request
@@ -13,14 +14,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "src" / "assets" / "fonts"
 CSS_OUT = ROOT / "src" / "assets" / "css" / "fonts.css"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.100 Safari/537.36"
 FAMILIES = {
-    "newsreader": "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap",
-    "ibm-plex-sans": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+    "arimo": "https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap",
+    "michroma": "https://fonts.googleapis.com/css2?family=Michroma&display=swap",
 }
 LICENSES = {
-    "newsreader": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt",
-    "ibm-plex-sans": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/OFL.txt",
+    "arimo": "https://raw.githubusercontent.com/google/fonts/main/ofl/arimo/OFL.txt",
+    "michroma": "https://raw.githubusercontent.com/google/fonts/main/ofl/michroma/OFL.txt",
 }
 KEEP = {"latin", "latin-ext"}
 

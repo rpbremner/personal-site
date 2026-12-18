@@ -4,21 +4,20 @@ title: Writing
 permalink: /writing/
 eleventyExcludeFromCollections: true
 ---
-<header class="page-header">
-  <h1>Writing</h1>
-  <p>Example description of this section: essays and articles, newest first.</p>
-</header>
-
-<ul class="article-list index-list">
-  {%- for post in collections.writing %}
-  <li class="article-item">
-    <article class="article-summary">
+<div class="box">
+  <h1 class="title-bar">Writing</h1>
+  <div class="cell intro">
+    <p>Example description of this section: essays and articles, newest first.</p>
+  </div>
+  <ul class="rows">
+    {%- for post in collections.writing %}
+    <li class="cell row">
       <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
       <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · <span class="read-time">{{ post.content | readingTime }}</span></p>
       {%- if post.data.summary %}
       <p class="summary">{{ post.data.summary }}</p>
       {%- endif %}
-    </article>
-  </li>
-  {%- endfor %}
-</ul>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
