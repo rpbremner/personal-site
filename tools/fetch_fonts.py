@@ -17,11 +17,11 @@ CSS_OUT = ROOT / "src" / "assets" / "css" / "fonts.css"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.100 Safari/537.36"
 FAMILIES = {
     "arimo": "https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap",
-    "michroma": "https://fonts.googleapis.com/css2?family=Michroma&display=swap",
+    "russo-one": "https://fonts.googleapis.com/css2?family=Russo+One&display=swap",
 }
 LICENSES = {
     "arimo": "https://raw.githubusercontent.com/google/fonts/main/ofl/arimo/OFL.txt",
-    "michroma": "https://raw.githubusercontent.com/google/fonts/main/ofl/michroma/OFL.txt",
+    "russo-one": "https://raw.githubusercontent.com/google/fonts/main/ofl/russoone/OFL.txt",
 }
 KEEP = {"latin", "latin-ext"}
 

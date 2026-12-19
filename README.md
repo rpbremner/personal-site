@@ -62,4 +62,4 @@ Change the version in `package.json`, then run the **Update lock file** workflow
 
 ## Credits
 
-The site name is set in Michroma and everything else in Arimo, both under the SIL Open Font License.
+The site name is set in Russo One and everything else in Arimo, both under the SIL Open Font License.

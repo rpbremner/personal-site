@@ -20,12 +20,11 @@
   --meta: #800000;
   --link: #0000ee;
   --visited: #551a8b;
-  --name: #ffff9e;
-  --name-edge: #141400;
+  --chrome-fallback: #dfe9f7;
   --glow: #ffff66;
   --footer: #e8eef6;
   --font: "Arimo", "Liberation Sans", Helvetica, sans-serif;
-  --font-name: "Michroma", sans-serif;
+  --font-name: "Russo One", sans-serif;
   --spacing: 3px;
 }
 
@@ -130,7 +129,8 @@ a:visited {
   }
 }
 
-/* Banner: the glowing name, and on inner pages a row of buttons */
+/* Banner: the site name in chrome with a lens flare, and on inner pages a row of buttons.
+   Overflow is clipped so the flare's rays can't widen the page. */
 .banner {
   display: grid;
   justify-items: center;
@@ -139,40 +139,102 @@ a:visited {
   background-color: var(--banner);
   border: 2px solid;
   border-color: var(--banner-hi) var(--banner-lo) var(--banner-lo) var(--banner-hi);
+  overflow: hidden;
 }
 
 .site-name {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
   font-family: var(--font-name);
-  font-size: clamp(1.625rem, 1rem + 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 0.6rem + 5.5vw, 3.25rem);
   font-weight: 400;
-  font-variant-caps: small-caps;
   letter-spacing: 0.03em;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
   text-decoration: none;
-  color: var(--name);
-  text-shadow:
-    -1.5px -1.5px 0 var(--name-edge),
-    1.5px -1.5px 0 var(--name-edge),
-    -1.5px 1.5px 0 var(--name-edge),
-    1.5px 1.5px 0 var(--name-edge),
-    0 -1.5px 0 var(--name-edge),
-    0 1.5px 0 var(--name-edge),
-    -1.5px 0 0 var(--name-edge),
-    1.5px 0 0 var(--name-edge),
-    0 0 3px var(--glow),
-    0 0 6px var(--glow),
-    0 0 10px var(--glow),
-    0 0 18px rgb(255 255 102 / 0.7);
+  color: var(--chrome-fallback);
 }
 
 .site-name:visited {
-  color: var(--name);
+  color: var(--chrome-fallback);
+}
+
+/* The lettering: slanted, with a dark outline and a 3D edge. The drop shadows sit on this wrapper
+   rather than on the gradient text, which some browsers draw wrongly when combined. */
+.chrome {
+  display: inline-block;
+  transform: skewX(-9deg);
+  filter:
+    drop-shadow(0 0 0.7px #000)
+    drop-shadow(0 0 0.7px #000)
+    drop-shadow(1px 1px 0 #0b1a2e)
+    drop-shadow(1px 1px 0 #0b1a2e)
+    drop-shadow(1px 1px 0 #0b1a2e)
+    drop-shadow(1px 1px 0 #0b1a2e)
+    drop-shadow(3px 4px 4px rgb(0 0 0 / 0.5));
+}
+
+/* Chrome: sky above the horizon, desert below. Browsers that can't clip a gradient to text show the plain light color. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .chrome-text {
+    background-image: linear-gradient(180deg, #ffffff 0%, #eef6ff 20%, #a9cdf2 42%, #20385e 49%, #4b2f16 51%, #b98a4c 60%, #f6e2bb 78%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* The lens flare: a soft glow with two rays. It twinkles twice when a page opens, then holds still. */
+.flare {
+  position: absolute;
+  top: -0.32em;
+  right: 0.7em;
+  width: 1.45em;
+  height: 1.45em;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0 5%, rgb(255 255 255 / 0.9) 8%, rgb(200 228 255 / 0.45) 20%, rgb(140 190 255 / 0) 45%);
+  animation: twinkle 1.6s ease-in-out 0.5s 2;
+}
+
+.flare::before,
+.flare::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff 50%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.flare::after {
+  width: 100%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  40% {
+    opacity: 0.55;
+    transform: scale(0.6) rotate(20deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 /* Short screens, such as phones held sideways: a compact banner leaves more room for the page */
@@ -183,7 +245,7 @@ a:visited {
   }
 
   .site-name {
-    font-size: 1.875rem;
+    font-size: 1.75rem;
   }
 }
 
