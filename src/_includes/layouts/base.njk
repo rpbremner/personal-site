@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#104070">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-{#- Flames: applies the visitor's setting before the page is drawn, so a lit name doesn't flash chrome first, and starts loading the lit name's font. It comes before the stylesheets, which would otherwise hold it up. flames.js does the rest. #}
-<script>try{if(localStorage.getItem("flames")==="on"){document.documentElement.classList.add("flames");var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="anonymous";f.href="/assets/fonts/cinzel-latin-normal-900.woff2";document.head.appendChild(f)}}catch(e){}</script>
+{#- Flames: applies the visitor's setting before the page is drawn, so a lit name doesn't flash chrome first, turns the phone browser's bar black to match the lit page, and starts loading the lit name's font. It comes before the stylesheets, which would otherwise hold it up. flames.js does the rest. #}
+<script>try{if(localStorage.getItem("flames")==="on"){document.documentElement.classList.add("flames");var t=document.querySelector('meta[name="theme-color"]');if(t)t.content="#000000";var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="anonymous";f.href="/assets/fonts/cinzel-latin-normal-900.woff2";document.head.appendChild(f)}}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/arimo-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/russo-one-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | versioned }}">

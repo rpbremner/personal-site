@@ -264,6 +264,12 @@ a:visited {
   border-color: #6b2c17 #170300 #170300 #6b2c17;
 }
 
+/* While lit, the whole page turns black around the banner. The head script in base.njk and
+   flames.js give the phone browser's bar the same color. */
+html.flames {
+  --canvas: #000000;
+}
+
 .flames .flare {
   display: none;
 }
@@ -944,6 +950,19 @@ a:visited {
   .flame-icon {
     width: 1rem;
     height: 1rem;
+  }
+}
+
+/* While lit, the button takes the lit banner's colors, pressed in, on the black page */
+.flames .flame-toggle,
+.flames .flame-toggle:active {
+  background-color: #1a0400;
+  border-color: #170300 #6b2c17 #6b2c17 #170300;
+}
+
+@media (hover: hover) {
+  .flames .flame-toggle:hover {
+    background-color: #2e0900;
   }
 }
 

@@ -37,6 +37,7 @@
   const HALF_PI = Math.PI / 2;
 
   const root = document.documentElement;
+  const theme = document.querySelector('meta[name="theme-color"]');
   const button = document.querySelector(".flame-toggle");
   const banner = document.querySelector(".banner");
   const site = banner && banner.querySelector(".site-name");
@@ -564,6 +565,11 @@
     asked++;
     lit = on;
     root.classList.toggle("flames", on);
+    // The phone browser's bar takes the page's color from the stylesheet: black while lit.
+    if (theme) {
+      const color = getComputedStyle(root).getPropertyValue("--canvas").trim();
+      if (color) theme.content = color;
+    }
     showButton(on);
     if (!on) {
       stop();
