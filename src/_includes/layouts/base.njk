@@ -15,6 +15,9 @@
 <link rel="preload" href="/assets/fonts/russo-one-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | versioned }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
+{#- Flames: applies the visitor's setting before the page is drawn, so a lit name doesn't flash chrome first. flames.js does the rest. #}
+<script>try{if(localStorage.getItem("flames")==="on")document.documentElement.classList.add("flames")}catch(e){}</script>
+<script src="{{ '/assets/js/flames.js' | versioned }}" defer></script>
 </head>
 <body{% if section == "home" %} class="home"{% endif %}>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -40,6 +43,11 @@
 
   <footer class="site-footer">
     <p>© {{ "" | year }} {{ site.author }}</p>
+    {#- Sets the name in the banner on fire. Hidden until flames.js runs, since it needs the script. #}
+    <button class="flame-toggle" type="button" aria-pressed="false" title="Set the banner on fire" hidden>
+      <svg class="flame-icon" viewBox="0 0 16 16" aria-hidden="true"><path class="flame-outer" d="M7.6.8c.4 2.2 1.9 3.3 2.9 4.8.4-.8.5-1.7.4-2.6 1.6 1.4 2.8 3.6 2.8 6 0 3.6-2.6 6.2-5.8 6.2S2.1 12.6 2.1 9.3c0-1.9.9-3.5 2-4.6 0 1 .4 1.9 1 2.4C5 4.9 5.9 2.6 7.6.8z"/><path class="flame-inner" d="M8 8c.4 1.2 1.9 1.9 1.9 3.6 0 1.3-.9 2.3-1.9 2.3s-1.9-1-1.9-2.2c0-.9.5-1.6 1-2.1.1.6.4 1 .8 1.2-.3-.9-.2-1.9.1-2.8z"/></svg>
+      <span class="visually-hidden">Flames</span>
+    </button>
   </footer>
 </div>
 </body>

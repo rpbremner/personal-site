@@ -130,8 +130,11 @@ a:visited {
 }
 
 /* Banner: the site name in chrome with a lens flare, and on inner pages a row of buttons.
-   Overflow is clipped so the flare's rays can't widen the page. */
+   Overflow is clipped so the flare's rays can't widen the page. The banner is its own stacking
+   layer so the flames' canvas can sit behind the name and in front of the banner's blue. */
 .banner {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   gap: 0.625rem;
@@ -234,6 +237,44 @@ a:visited {
   70% {
     opacity: 1;
     transform: scale(1.2);
+  }
+}
+
+/* Flames: the button at the bottom right of every page sets the name on fire (flames.js). The fire
+   is drawn on a canvas behind the lettering, the chrome turns to burning gold and the flare goes out. */
+.fire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.875rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 0.875rem);
+}
+
+.flames .flare {
+  display: none;
+}
+
+.flames .site-name,
+.flames .site-name:visited {
+  color: #ffcf40;
+}
+
+.flames .chrome {
+  filter:
+    drop-shadow(0 0 0.7px #1c0600)
+    drop-shadow(0 0 0.7px #1c0600)
+    drop-shadow(1px 1px 0 #4a1000)
+    drop-shadow(1px 1px 0 #4a1000)
+    drop-shadow(1px 1px 0 #4a1000)
+    drop-shadow(1px 1px 0 #4a1000)
+    drop-shadow(0 0 6px rgb(255 140 0 / 0.55));
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .flames .chrome-text {
+    background-image: linear-gradient(180deg, #fffbe2 0%, #ffe680 30%, #ffb52e 58%, #ff7a12 82%, #d94600 100%);
   }
 }
 
@@ -776,16 +817,116 @@ a:visited {
   }
 }
 
-/* Footer on the blue page */
+/* Footer on the blue page: the copyright in the middle and the flames button at the bottom right */
 .site-footer {
-  padding: 0.875rem 0.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 0 1.5rem;
   font-size: 0.875rem;
   text-align: center;
   color: var(--footer);
 }
 
 .site-footer p {
+  grid-column: 2;
   margin: 0;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--glow);
+}
+
+/* A small raised button in the banner's blue; pressed in, with the flame lit, while the name burns */
+.flame-toggle {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background-color: var(--banner);
+  border: 2px solid;
+  border-color: var(--banner-hi) var(--banner-lo) var(--banner-lo) var(--banner-hi);
+  color: #c8d6ea;
+  cursor: pointer;
+}
+
+.flame-toggle[hidden] {
+  display: none;
+}
+
+.flame-toggle[aria-pressed="true"],
+.flame-toggle:active {
+  background-color: #23507f;
+  border-color: var(--banner-lo) var(--banner-hi) var(--banner-hi) var(--banner-lo);
+}
+
+.flame-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.flame-outer {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.flame-inner {
+  display: none;
+}
+
+.flame-toggle[aria-pressed="true"] .flame-outer {
+  fill: #ff7a12;
+  stroke: #ffb04a;
+  stroke-width: 0.8;
+}
+
+.flame-toggle[aria-pressed="true"] .flame-inner {
+  display: inline;
+  fill: #ffe066;
+}
+
+@media (hover: hover) {
+  .flame-toggle:hover {
+    background-color: #3c71a6;
+  }
+
+  .flame-toggle[aria-pressed="true"]:hover {
+    background-color: #2a5a8c;
+  }
+}
+
+/* A smaller button is fine with a mouse; touch screens keep a 44 px target */
+@media (pointer: fine) {
+  .flame-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .flame-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
