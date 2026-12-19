@@ -1,6 +1,6 @@
 [
-  { "label": "Writing", "url": "/writing/", "key": "writing", "blurb": "Links to some of my writing" },
   { "label": "Research", "url": "/research/", "key": "research", "blurb": "Links to some of my research" },
+  { "label": "Writing", "url": "/writing/", "key": "writing", "blurb": "Links to some of my writing" },
   { "label": "Miscellaneous", "url": "/misc/", "key": "misc", "blurb": "Links to some miscellaneous things" },
   { "label": "About", "url": "/about/", "key": "about", "blurb": "Some information about me" }
 ]
