@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#104070">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{#- Flames: applies the visitor's setting before the page is drawn, so a lit name doesn't flash chrome first, and starts loading the lit name's font. It comes before the stylesheets, which would otherwise hold it up. flames.js does the rest. #}
+<script>try{if(localStorage.getItem("flames")==="on"){document.documentElement.classList.add("flames");var f=document.createElement("link");f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="anonymous";f.href="/assets/fonts/cinzel-latin-normal-900.woff2";document.head.appendChild(f)}}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/arimo-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/russo-one-latin-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | versioned }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
-{#- Flames: applies the visitor's setting before the page is drawn, so a lit name doesn't flash chrome first. flames.js does the rest. #}
-<script>try{if(localStorage.getItem("flames")==="on")document.documentElement.classList.add("flames")}catch(e){}</script>
 <script src="{{ '/assets/js/flames.js' | versioned }}" defer></script>
 </head>
 <body{% if section == "home" %} class="home"{% endif %}>
@@ -24,7 +24,7 @@
 
 <div class="shell">
   <header class="banner">
-    <a class="site-name" href="/"><span class="chrome"><span class="chrome-text">{{ site.title }}</span></span><span class="flare" aria-hidden="true"></span></a>
+    <a class="site-name" href="/"><span class="chrome"><span class="chrome-text">{{ site.title | bookends | safe }}</span></span><span class="flare" aria-hidden="true"></span></a>
     {#- The site name links home, so the menu has no Home button. On the home page, the four section links are the menu. #}
     {%- if section != "home" %}
     <nav class="site-nav" aria-label="Main">

@@ -25,6 +25,7 @@
   --footer: #e8eef6;
   --font: "Arimo", "Liberation Sans", Helvetica, sans-serif;
   --font-name: "Russo One", sans-serif;
+  --font-flames: "Cinzel", serif;
   --spacing: 3px;
 }
 
@@ -240,42 +241,73 @@ a:visited {
   }
 }
 
-/* Flames: the button at the bottom right of every page sets the name on fire (flames.js). The fire
-   is drawn on a canvas behind the lettering, the chrome turns to burning gold and the flare goes out. */
+/* Flames: the button at the bottom right of every page sets the name on fire (flames.js), like a
+   late-1990s dark fantasy game logo: black letters edged in glowing gold, the first and last
+   letters of each word large, and a tongue of flame rising from each letter, on a black banner
+   with a red glow. The fire is drawn on a canvas behind the lettering, so the lettering is upright
+   while lit: flames.js traces the letters' shapes without any slant. The lettering also sits a
+   little lower, in the space under its baseline, which leaves the flames more room without
+   changing the banner's size. */
 .fire {
   position: absolute;
   top: 0;
   left: 0;
   z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.875rem);
-  mask-image: linear-gradient(to bottom, transparent, #000 0.875rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.5rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 0.5rem);
+}
+
+.flames .banner {
+  background-color: #0b0200;
+  background-image: radial-gradient(ellipse 70% 100% at 50% 100%, #4d0a00, #210300 55%, #0b0200);
+  border-color: #6b2c17 #170300 #170300 #6b2c17;
 }
 
 .flames .flare {
   display: none;
 }
 
+/* The color is the letters' glowing edge, which is what makes them legible; WCAG counts a narrow
+   outline as part of the letter. The name stays in capitals, as everywhere else, with the letters
+   between the first and last of each word set smaller (the spans come from the bookends filter),
+   so it reads the same in any font. The outline's widths are absolute once computed, so the
+   smaller letters inherit the same outline. */
 .flames .site-name,
 .flames .site-name:visited {
-  color: #ffcf40;
+  font-family: var(--font-flames);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #ffcf4a;
+}
+
+.flames .sm {
+  font-size: 0.7em;
 }
 
 .flames .chrome {
-  filter:
-    drop-shadow(0 0 0.7px #1c0600)
-    drop-shadow(0 0 0.7px #1c0600)
-    drop-shadow(1px 1px 0 #4a1000)
-    drop-shadow(1px 1px 0 #4a1000)
-    drop-shadow(1px 1px 0 #4a1000)
-    drop-shadow(1px 1px 0 #4a1000)
-    drop-shadow(0 0 6px rgb(255 140 0 / 0.55));
+  position: relative;
+  top: 0.2em;
+  transform: none;
+  filter: none;
 }
 
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .flames .chrome-text {
-    background-image: linear-gradient(180deg, #fffbe2 0%, #ffe680 30%, #ffb52e 58%, #ff7a12 82%, #d94600 100%);
-  }
+.flames .chrome-text {
+  margin-right: -0.1em;
+  background-image: none;
+  -webkit-text-fill-color: #0d0300;
+  text-shadow:
+    -0.025em -0.025em 0 #ffcf4a,
+    0.025em -0.025em 0 #ffcf4a,
+    -0.025em 0.025em 0 #ffcf4a,
+    0.025em 0.025em 0 #ffcf4a,
+    0 -0.035em 0 #ffcf4a,
+    0 0.035em 0 #ffcf4a,
+    -0.035em 0 0 #ffcf4a,
+    0.035em 0 0 #ffcf4a,
+    0 0 0.1em #ff8a00,
+    0 0 0.22em #ff4a00,
+    0 0 0.42em rgb(190 30 0 / 0.75);
 }
 
 /* Short screens, such as phones held sideways: a compact banner leaves more room for the page */

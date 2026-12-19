@@ -1,4 +1,4 @@
-"""Download the site's two typefaces from Google Fonts so the site hosts them itself.
+"""Download the site's typefaces from Google Fonts so the site hosts them itself.
 
 Run from the repo root: python tools/fetch_fonts.py
 Writes src/assets/fonts/*.woff2, src/assets/fonts/LICENSE-*.txt (SIL Open Font License)
@@ -6,6 +6,8 @@ and src/assets/css/fonts.css. Only the Latin and Latin Extended subsets are kept
 It asks for one static file per weight (the user agent below is a browser without
 variable-font support): in WebKit, Arimo's variable font drew bold text with regular
 letter shapes at bold widths (tested December 18, 2026).
+Cinzel is used only for the site name while it's on fire. It's set to font-display: block,
+so the name stays hidden for a moment rather than flashing in another font.
 """
 import re
 import urllib.request
@@ -18,10 +20,12 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 FAMILIES = {
     "arimo": "https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap",
     "russo-one": "https://fonts.googleapis.com/css2?family=Russo+One&display=swap",
+    "cinzel": "https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=block",
 }
 LICENSES = {
     "arimo": "https://raw.githubusercontent.com/google/fonts/main/ofl/arimo/OFL.txt",
     "russo-one": "https://raw.githubusercontent.com/google/fonts/main/ofl/russoone/OFL.txt",
+    "cinzel": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/OFL.txt",
 }
 KEEP = {"latin", "latin-ext"}
 

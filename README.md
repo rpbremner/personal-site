@@ -47,7 +47,7 @@ For something that has its own website, such as a game, add `permalink: false`. 
 - Site name and description: `src/_data/site.json`.
 - Menu, and the short descriptions under the links on the home page: `src/_data/nav.json`.
 - Design: `src/assets/css/style.css`, a late-1990s download-site look of silver tables on a steel-blue page. Fonts are self-hosted (`src/assets/fonts/`, SIL Open Font License); `tools/fetch_fonts.py` re-downloads them.
-- Flames: the small button at the bottom right of every page sets the site name on fire (`src/assets/js/flames.js`, the site's only script, plus one line in `base.njk` that applies the setting before the page is drawn). Each browser remembers the choice in local storage, so the name stays lit on every page until the button is pressed again. Visitors who ask for reduced motion get flames that hold still, and without JavaScript the button doesn't appear.
+- Flames: the small button at the bottom right of every page sets the site name on fire, in the style of a late-1990s dark fantasy game logo (`src/assets/js/flames.js`, the site's only script, plus a short script in `base.njk` that applies the setting before the page is drawn). Each browser remembers the choice in local storage, so the name stays lit on every page until the button is pressed again. Visitors who ask for reduced motion get flames that hold still, and without JavaScript the button doesn't appear.
 - While the site holds placeholder text, `src/_includes/layouts/base.njk` asks search engines not to list it (`noindex`). Remove that line when real content is up.
 
 ## Working on it locally
@@ -65,4 +65,4 @@ Change the version in `package.json`, then run the **Update lock file** workflow
 
 ## Credits
 
-The site name is set in Russo One and everything else in Arimo, both under the SIL Open Font License.
+The site name is set in Russo One (in Cinzel while it's on fire) and everything else in Arimo, all under the SIL Open Font License.

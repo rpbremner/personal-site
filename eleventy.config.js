@@ -30,6 +30,20 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("head", (items, n) => (items || []).slice(0, n));
 
+  // Wraps the letters between the first and last of each word in <span class="sm">, so the site
+  // name can set them smaller when it's on fire, leaving the first and last letters large.
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  eleventyConfig.addFilter("bookends", (text) =>
+    String(text)
+      .split(/(\s+)/)
+      .map((part) => {
+        const chars = [...part];
+        if (!part.trim() || chars.length < 3) return escapeHtml(part);
+        const middle = escapeHtml(chars.slice(1, -1).join(""));
+        return escapeHtml(chars[0]) + `<span class="sm">${middle}</span>` + escapeHtml(chars[chars.length - 1]);
+      })
+      .join(""));
+
   // In a newest-first collection, the older item comes after the current one.
   eleventyConfig.addFilter("olderItem", (items, url) => {
     const list = withPages(items);
