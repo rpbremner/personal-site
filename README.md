@@ -26,6 +26,8 @@ pdf: /assets/papers/paper.pdf    # optional; put the file in src/assets/papers/
 doi: 10.1234/example             # optional
 ```
 
+For a paper published elsewhere, add `permalink: false` and `link:` with the paper's web address. It then gets no page here: its title on the Research page links straight to `link`.
+
 **Miscellaneous** (`src/misc/`): the same as writing, plus
 
 ```markdown
@@ -36,7 +38,7 @@ link: https://tilebury.robbremner.com/   # optional button
 linkLabel: Play Tilebury                 # the button's text
 ```
 
-For something that has its own website, such as a game, add `permalink: false`. It then gets no page here: its row on the Miscellaneous page links straight to `link`, with a button labeled `linkLabel`.
+For something that has its own website, such as a game, add `permalink: false`. It then gets no page here: its row on the Miscellaneous page links straight to `link`, with a button labeled `linkLabel`. To send the button somewhere else, add `buttonLink:` with that address.
 
 **About**: edit `src/about.md`.
 

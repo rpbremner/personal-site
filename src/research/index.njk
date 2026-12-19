@@ -6,13 +6,12 @@ eleventyExcludeFromCollections: true
 ---
 <div class="box">
   <h1 class="title-bar">Research</h1>
-  <div class="cell intro">
-    <p>Example description of this section: academic papers and working papers, newest first.</p>
-  </div>
   <ul class="rows">
     {%- for item in collections.research %}
+    {#- Papers with a page here link to it; papers published elsewhere (permalink: false) link straight there. #}
+    {%- set href = item.url or item.data.link %}
     <li class="cell row">
-      <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+      <h2><a href="{{ href }}">{{ item.data.title }}</a></h2>
       <p class="meta">{{ item.data.authors }} · {{ item.data.venue }} · <span class="nowrap">{{ item.date | monthYear }}</span></p>
       {%- if item.data.summary %}
       <p class="summary">{{ item.data.summary }}</p>

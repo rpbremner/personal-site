@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
         <p class="summary">{{ thing.data.summary }}</p>
         {%- endif %}
         {%- if not thing.url and thing.data.link %}
-        <p class="actions"><a class="action" href="{{ thing.data.link }}">{{ thing.data.linkLabel or "Open it" }}</a></p>
+        <p class="actions"><a class="action" href="{{ thing.data.buttonLink or thing.data.link }}">{{ thing.data.linkLabel or "Open it" }}</a></p>
         {%- endif %}
       </div>
     </li>

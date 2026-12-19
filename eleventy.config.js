@@ -1,6 +1,12 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
 const WORDS_PER_MINUTE = 230;
 
 const byDateDesc = (a, b) => b.date - a.date;
+
+// Items with permalink: false have no page on this site, so previous and next links skip them.
+const withPages = (items) => (items || []).filter((item) => item.url);
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
@@ -26,12 +32,21 @@ export default function (eleventyConfig) {
 
   // In a newest-first collection, the older item comes after the current one.
   eleventyConfig.addFilter("olderItem", (items, url) => {
-    const i = (items || []).findIndex((item) => item.url === url);
-    return i >= 0 ? items[i + 1] : undefined;
+    const list = withPages(items);
+    const i = list.findIndex((item) => item.url === url);
+    return i >= 0 ? list[i + 1] : undefined;
   });
   eleventyConfig.addFilter("newerItem", (items, url) => {
-    const i = (items || []).findIndex((item) => item.url === url);
-    return i > 0 ? items[i - 1] : undefined;
+    const list = withPages(items);
+    const i = list.findIndex((item) => item.url === url);
+    return i > 0 ? list[i - 1] : undefined;
+  });
+
+  // Adds a short hash of the file's contents to a stylesheet link, so after an update the browser
+  // loads the new styles together with the new page instead of an older cached copy.
+  eleventyConfig.addFilter("versioned", (path) => {
+    const hash = createHash("sha256").update(readFileSync(new URL(`./src${path}`, import.meta.url))).digest("hex").slice(0, 10);
+    return `${path}?v=${hash}`;
   });
 
   return {
