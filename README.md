@@ -38,7 +38,7 @@ link: https://tilebury.robbremner.com/   # optional button
 linkLabel: Play Tilebury                 # the button's text
 ```
 
-For something that has its own website, such as a game, add `permalink: false`. It then gets no page here: its row on the Miscellaneous page links straight to `link`, with a button labeled `linkLabel`. To send the button somewhere else, add `buttonLink:` with that address.
+For something that has its own website, such as a game, add `permalink: false` and leave out `linkLabel`. It then gets no page here: its whole row on the Miscellaneous page links straight to `link`. The "No Thank You" button at the end of that page is in `src/misc/index.njk`.
 
 **About**: edit `src/about.md`.
 
